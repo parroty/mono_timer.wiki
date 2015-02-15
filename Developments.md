@@ -1,5 +1,9 @@
 Some notes on development. 
+##### Table of Contents  
+[Sidekiq](#sidekiq)  
+[Pushover](#pushover)  
 
+<a name="headers"/>
 ## Sidekiq
 https://github.com/mperham/sidekiq
 
@@ -59,6 +63,7 @@ end
 - Reference
     - http://manuel.manuelles.nl/blog/2012/11/13/sidekiq-on-heroku-with-redistogo-nano/
 
+<a name="pushover"/>
 ## Pushover
 https://pushover.net/
 
