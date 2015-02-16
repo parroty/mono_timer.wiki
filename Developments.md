@@ -47,7 +47,7 @@ The official wiki notes the variable name as `REDIS_PROVIDER`, but `REDIS_URL` w
 #### Redis Configuration (Connection Limit)
 The free tier of Redis To Go has limited number of connections and can cause `Error fetching message: ERR max number of clients reached` errors.
 
-Limiting the number of connections with `config/sidekiq` setting removed the error.
+Limiting the number of connections with `config/initializers/sidekiq.rb` setting removed the error.
 ```ruby
 require 'sidekiq'
 
