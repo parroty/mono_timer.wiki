@@ -75,9 +75,10 @@ Using Pushover for sending notification across multiple devices (Mac, iPhone, An
 <a name="coveralls"/>
 ## Coveralls 
 https://rubygems.org/gems/coveralls
+
 https://rubygems.org/gems/simplecov
 
-Applying coveralls gem allows to post the coverage report on http://coveralls.io/. By default, some of the rails config files (initializer or routes) can cause the reduced coverage amount. They're difficult to test and doesn't have much logics, and it would be one option to use `add_filter` of `simplecov` gem to exclude some of them from the report.
+Applying coveralls gem allows to post the coverage report on http://coveralls.io/. By default, some of the rails config files (initializer or routes) can cause the reduced coverage amount. They're difficult to test and don't have much logics, and it would be one option to use `add_filter` of `simplecov` gem to exclude them from the report.
 
 ```ruby
 require "coveralls"
