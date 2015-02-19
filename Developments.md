@@ -2,6 +2,7 @@ Some notes on development.
 ##### Table of Contents  
 [Sidekiq](#sidekiq)  
 [Pushover](#pushover)  
+[Coveralls](#coveralls)  
 
 <a name="headers"/>
 ## Sidekiq
@@ -70,3 +71,27 @@ https://pushover.net/
 Using Pushover for sending notification across multiple devices (Mac, iPhone, Android).
 
 #### TBD
+
+<a name="coveralls"/>
+## Coveralls 
+https://rubygems.org/gems/coveralls
+https://rubygems.org/gems/simplecov
+
+Applying coveralls gem allows to post the coverage report on http://coveralls.io/. By default, some of the rails config files (initializer or routes) can cause the reduced coverage amount. They're difficult to test and doesn't have much logics, and it would be one option to use `add_filter` of `simplecov` gem to exclude some of them from the report.
+
+```ruby
+require "coveralls"
+Coveralls.wear!
+
+SimpleCov.formatter = SimpleCov::Formatter::MultiFormatter[
+  SimpleCov::Formatter::HTMLFormatter,
+  Coveralls::SimpleCov::Formatter
+]
+SimpleCov.start do
+  add_filter "config"
+end
+```
+
+- Reference
+    - https://github.com/colszowka/simplecov#string-filter
+    - http://stackoverflow.com/questions/18114126/is-there-a-way-to-exempt-files-folders-from-coveralls-test-coverage-scoring
