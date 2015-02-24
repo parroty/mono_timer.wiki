@@ -3,6 +3,7 @@ Some notes on development.
 [Sidekiq](#sidekiq)  
 [Pushover](#pushover)  
 [Coveralls](#coveralls)  
+[NewRelic](#newrelic)
 
 <a name="headers"/>
 ## Sidekiq
@@ -96,3 +97,23 @@ end
 - Reference
     - https://github.com/colszowka/simplecov#string-filter
     - http://stackoverflow.com/questions/18114126/is-there-a-way-to-exempt-files-folders-from-coveralls-test-coverage-scoring
+
+<a name="newrelic"/>
+## NewRelic
+[NewRelic](https://newrelic.com/) provides nice interface to monitor performance metrics. Along with the production mode in new relic web-site, the developer mode provides handy SQL-query analysis at local development.
+
+Some notes are,
+- Installing `newrelic_rpm` gem provides the agent-capability to monitor performance.
+    - https://github.com/newrelic/rpm
+- Developer mode analysis doesn't require sign-up for new-relic. The required setting file `newrelic.yml` can be separately downloaded by the following `curl` command.
+    - https://devcenter.heroku.com/articles/newrelic#ruby-installation-and-configuration
+
+```
+curl https://gist.githubusercontent.com/rwdaigle/2253296/raw/newrelic.yml > config/newrelic.yml
+```
+
+- By default, Rails asset-files (css, js, etc.) are being monitored and becomes noisy. Specifying `rules.ignore_url_regexes: ["^/assets"]` in the `newrelic.yml` removes them.
+   - https://discuss.newrelic.com/t/why-logged-assets-newrelic-request-in-developer-mode/4442/3
+- There're some nice documents in the official site.
+   - https://docs.newrelic.com/docs/agents/ruby-agent/installation-configuration/ruby-agent-installation
+   - https://docs.newrelic.com/docs/agents/ruby-agent/developer-mode/developer-mode
