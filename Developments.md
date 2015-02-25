@@ -1,10 +1,15 @@
 Some notes on development. 
-##### Table of Contents  
-[Sidekiq](#sidekiq)  
-[Pushover](#pushover)  
-[Coveralls](#coveralls)  
-[NewRelic](#newrelic)
+# Index
+##### Libraries
+- [Sidekiq](#sidekiq)  
+- [Pushover](#pushover)  
+- [Coveralls](#coveralls)  
+- [NewRelic](#newrelic)
 
+##### Tips
+- [JavaScript](#javascript)
+
+# Content
 <a name="headers"/>
 ## Sidekiq
 https://github.com/mperham/sidekiq
@@ -117,3 +122,12 @@ curl https://gist.githubusercontent.com/rwdaigle/2253296/raw/newrelic.yml > conf
 - There're some nice documents in the official site.
    - https://docs.newrelic.com/docs/agents/ruby-agent/installation-configuration/ruby-agent-installation
    - https://docs.newrelic.com/docs/agents/ruby-agent/developer-mode/developer-mode
+
+<a name="javascript"/>
+## javascript
+### Browser Tab Focus
+`setInterval` function of JavaScript can be used for ticking the timer-clock, but the timer suspends on certain occasions like the browser tab goes into background or suspended which causes the incorrect display of timer. `window.document.hasFocus` can be used for checking the browser-focus state. The [timer.coffee](https://github.com/parroty/mono_timer/blob/master/app/assets/javascripts/timer.coffee) is using the value to identify the timing for resynchronizing the timer value with the server.
+
+- Reference
+    - http://stackoverflow.com/questions/4656387/how-to-detect-in-ios-webapp-when-switching-back-to-safari-from-background
+    - http://stackoverflow.com/questions/8235139/how-can-it-be-detected-if-a-page-is-on-background-or-foreground-with-jquery-java
