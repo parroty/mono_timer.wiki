@@ -6,7 +6,7 @@ Some notes on development.
 - [Coveralls](#coveralls)  
 - [NewRelic](#newrelic)
 
-##### Tips
+##### Tips and Notes
 - [JavaScript](#javascript)
 
 # Content
@@ -124,7 +124,7 @@ curl https://gist.githubusercontent.com/rwdaigle/2253296/raw/newrelic.yml > conf
    - https://docs.newrelic.com/docs/agents/ruby-agent/developer-mode/developer-mode
 
 <a name="javascript"/>
-## javascript
+## JavaScript
 ### Browser Tab Focus
 `setInterval` function of JavaScript can be used for ticking the timer-clock, but the timer suspends on certain occasions like the browser tab goes into background or suspended which causes the incorrect display of timer. `window.document.hasFocus` can be used for checking the browser-focus state. The [timer.coffee](https://github.com/parroty/mono_timer/blob/master/app/assets/javascripts/timer.coffee) is using the value to identify the timing for resynchronizing the timer value with the server.
 
