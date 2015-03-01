@@ -7,6 +7,7 @@ Some notes on development.
 - [NewRelic](#newrelic)
 
 ##### Tips and Notes
+- [Rails](#rails)
 - [JavaScript](#javascript)
 
 # Content
@@ -122,6 +123,24 @@ curl https://gist.githubusercontent.com/rwdaigle/2253296/raw/newrelic.yml > conf
 - There're some nice documents in the official site.
    - https://docs.newrelic.com/docs/agents/ruby-agent/installation-configuration/ruby-agent-installation
    - https://docs.newrelic.com/docs/agents/ruby-agent/developer-mode/developer-mode
+
+<a name="rails"/>
+## Rails
+### Retaining parameters configured in initializers
+The `config\initializer` is useful for configuring parameters for the libraries. However, by default, these parameters are lost when reloading the page during the development. It's caused by auto-reload of rails doesn't invoke the initializer. Putting the initialization block into `Rails.application.config.to_prepare` allows to ensure to reload the setting during development.
+
+```ruby
+Rails.application.config.to_prepare do
+  Notifier::Pushover.configure do |config|
+    config.user  = ENV['PUSHOVER_USER_KEY']
+    config.token = ENV['PUSHOVER_API_KEY']
+  end
+end
+```
+
+- Reference
+    - http://guides.rubyonrails.org/configuring.html#initialization-events
+    - http://stackoverflow.com/questions/8895103/how-can-i-keep-my-initializer-configuration-from-being-lost-in-development-mode
 
 <a name="javascript"/>
 ## JavaScript
