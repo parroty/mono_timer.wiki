@@ -1,9 +1,11 @@
 ### Deploying to Heroku
+[![Deploy](https://www.herokucdn.com/deploy/button.png)](https://heroku.com/deploy)
+
 #### Basic Setting
-- Click heroku button in the readme page, and click `Deploy for Free` to create a new application on heroku.
-    - It will show the free plan for `Mailgun` and `Redis To Go` as required component.
-- Click `make your first edit` to configure the application.
-- Click `Settings` menu and `Reveal Config Vars` and then click `Edit` button in the `Config Variables` section to specify the following configuration variables.
+- Click heroku button in the above, and click `Deploy for Free` to create a new application on heroku.
+    - It will show the free plan for `Mailgun` and `Redis To Go` as Add-ons.
+- Once the app was successfully deployed, click `make your first edit` to start configuring the application.
+- Click `Settings` menu and `Reveal Config Vars` and then click `Edit` button to specify the following configuration variables.
     - `REDIS_URL`: Put same value as preconfigured `REDISTOGO_URL` variable.
 
 #### E-mail Notification Setting (Optional)
